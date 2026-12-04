@@ -107,19 +107,37 @@
 <section class="join" id="join">
   <h2>Can't Adopt Right Now? You Can Still Help.</h2>
   <p>Walk dogs, foster a pet, or donate supplies. Sign up below to become a volunteer!</p>
-  <form onsubmit="event.preventDefault();alert('Thank you for volunteering with Home Fur Good! We will contact you soon.');">
-    <label class="sr-only" for="name">Full name</label>
-    <input type="text" id="name" placeholder="Your Full Name" required><br>
-    <label class="sr-only" for="fb">Facebook name</label>
-    <input type="text" id="fb" placeholder="Facebook Name"><br>
-    <label class="sr-only" for="phone">Contact number</label>
-    <input type="tel" id="phone" placeholder="Contact Number" required><br>
-    <button class="btn-red" type="submit">Become a Volunteer</button>
-  </form>
+ <form id="join-form">
+  <label class="sr-only" for="name">Full name</label>
+  <input type="text" id="name" placeholder="Your Full Name" required><br>
+  <label class="sr-only" for="fb">Facebook name</label>
+  <input type="text" id="fb" placeholder="Facebook Name"><br>
+  <label class="sr-only" for="phone">Contact number</label>
+  <input type="tel" id="phone" placeholder="Contact Number" required><br>
+  <button class="btn-red" type="submit">Become a Volunteer</button>
+</form>
+
+<div class="thanks" id="thanks" tabindex="-1" aria-live="polite" hidden>
+  <div class="thanks-icon" aria-hidden="true">🐾</div>
+  <h3 id="thanks-title">Thank you!</h3>
+  <p>We'll contact you soon about walking, fostering, or donating. In the meantime, meet the pets waiting for a home.</p>
+  <a class="btn-white" href="#pets">Meet Our Pets</a>
+</div>
 </section>
 
 </main>
 
 <footer>HOME FUR GOOD © 2026 | Butuan City | Adopt, Don't Shop.</footer>
+<script>
+document.getElementById('join-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var first = document.getElementById('name').value.trim().split(' ')[0];
+  document.getElementById('thanks-title').textContent = 'Thank you, ' + first + '!';
+  this.hidden = true;
+  var t = document.getElementById('thanks');
+  t.hidden = false;
+  t.focus();
+});
+</script>
 </body>
 </html>
